@@ -100,3 +100,20 @@ LEFT JOIN finance.Payments AS p
 ORDER BY
     i.InvoiceNumber ASC,
     p.PaidAtUtc ASC;
+
+    -- Task 07
+SELECT
+    c.Title AS Course,
+    CONCAT(c.Code, '-', s.SectionCode) AS Section,
+    t.Name AS Term,
+    s.Capacity AS Seats,
+    DATEDIFF(DAY, t.StartDate, t.EndDate) AS TermLengthDays
+FROM delivery.Sections AS s
+INNER JOIN academic.Courses AS c
+    ON s.CourseId = c.Id
+INNER JOIN delivery.AcademicTerms AS t
+    ON s.TermId = t.Id
+WHERE c.IsActive = 1
+ORDER BY
+    t.StartDate DESC,
+    CONCAT(c.Code, '-', s.SectionCode) ASC;
