@@ -160,3 +160,28 @@ ORDER BY
     c.Title ASC,
     m.SortOrder ASC,
     l.SortOrder ASC;
+
+    -- Task 10
+SELECT
+    ip.EmployeeNumber AS EmployeeNo,
+    CONCAT(u.FirstName, ' ', u.LastName) AS Instructor,
+    ip.AcademicTitle AS Title,
+    c.Title AS Course,
+    s.SectionCode AS Section,
+    DATEDIFF(MONTH, ip.HireDate, CAST(SYSUTCDATETIME() AS DATE)) AS MonthsOfService,
+    CASE
+        WHEN si.IsPrimary = 1 THEN 'Lead Instructor'
+        WHEN si.IsPrimary = 0 THEN 'Supporting Instructor'
+    END AS Responsibility
+FROM [identity].InstructorProfiles AS ip
+INNER JOIN [identity].Users AS u
+    ON ip.UserId = u.Id
+LEFT JOIN delivery.SectionInstructors AS si
+    ON si.InstructorId = ip.Id
+LEFT JOIN delivery.Sections AS s
+    ON si.SectionId = s.Id
+LEFT JOIN academic.Courses AS c
+    ON s.CourseId = c.Id
+ORDER BY
+    ip.HireDate ASC,
+    CONCAT(u.FirstName, ' ', u.LastName) ASC;
