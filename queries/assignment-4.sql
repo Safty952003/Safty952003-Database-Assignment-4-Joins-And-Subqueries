@@ -29,3 +29,20 @@ ORDER BY
     c.Title ASC;
     
 
+    -- Task 03
+SELECT
+    sp.StudentNumber AS StudentNo,
+    CONCAT(u.FirstName, ' ', u.LastName) AS FullName,
+    u.Email AS Email,
+    COALESCE(u.PhoneNumber, 'Not Provided') AS Phone,
+    CAST(sp.AdmissionDate AS DATE) AS Admitted,
+    DATEDIFF(DAY, CAST(sp.AdmissionDate AS DATE), CAST(SYSUTCDATETIME() AS DATE)) AS DaysSinceAdmission,
+    sp.CurrentGpa AS GPA
+FROM [identity].StudentProfiles AS sp
+INNER JOIN [identity].Users AS u
+    ON sp.UserId = u.Id
+
+    Where u.IsDeleted = 0
+ORDER BY
+    CAST(sp.AdmissionDate AS DATE) DESC,
+    sp.StudentNumber ASC;
