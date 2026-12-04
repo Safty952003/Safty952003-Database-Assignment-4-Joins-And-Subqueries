@@ -81,3 +81,22 @@ WHERE i.Status IN (3, 6)
 ORDER BY
     (i.TotalAmount - i.PaidAmount) DESC,
     i.InvoiceNumber ASC;
+
+
+    -- Task 06
+SELECT
+    i.InvoiceNumber AS Invoice,
+    i.TotalAmount AS InvoiceTotal,
+    COALESCE(p.Amount, 0.00) AS Payment,
+    FORMAT(p.PaidAtUtc, 'yyyy-MM-dd HH:mm') AS PaidAtUtc,
+    CASE
+        WHEN p.Id IS NULL THEN 'No Qualifying Payment'
+        ELSE 'Payment Recorded'
+    END AS Status
+FROM finance.Invoices AS i
+LEFT JOIN finance.Payments AS p
+    ON p.InvoiceId = i.Id
+   AND p.Amount >= 500
+ORDER BY
+    i.InvoiceNumber ASC,
+    p.PaidAtUtc ASC;
