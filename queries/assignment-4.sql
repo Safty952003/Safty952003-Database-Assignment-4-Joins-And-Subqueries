@@ -349,3 +349,32 @@ ORDER BY
     Department ASC,
     c.Title ASC,
     c.Code ASC;
+
+    -- Task 19
+SELECT
+    d.Name AS Department,
+    COUNT(*) AS [Graded Courses],
+    CAST(AVG(ca.CourseAvg) AS DECIMAL(5, 2)) AS [Department Average]
+FROM (
+    SELECT
+        c.Id AS CourseId,
+        c.DepartmentId,
+        AVG(CAST(e.FinalScore AS DECIMAL(10, 4))) AS CourseAvg
+    FROM academic.Courses AS c
+    INNER JOIN delivery.Sections AS s
+        ON s.CourseId = c.Id
+    INNER JOIN delivery.Enrollments AS e
+        ON e.SectionId = s.Id
+    WHERE e.FinalScore IS NOT NULL
+    GROUP BY
+        c.Id,
+        c.DepartmentId
+) AS ca
+INNER JOIN academic.Departments AS d
+    ON ca.DepartmentId = d.Id
+GROUP BY
+    d.Id,
+    d.Name
+ORDER BY
+    [Department Average] DESC,
+    Department ASC;
