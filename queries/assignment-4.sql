@@ -279,3 +279,27 @@ WHERE IsActive = 1
 ORDER BY
     Price DESC,
     Code ASC;
+
+    -- Task 16
+SELECT
+    Code,
+    Title AS Course,
+    CreditHours AS [Credit Hours],
+    Price
+FROM academic.Courses
+WHERE IsActive = 1
+  AND CreditHours >= (
+      SELECT MIN(CreditHours)
+      FROM (
+          SELECT DISTINCT TOP (2)
+              CreditHours
+          FROM academic.Courses
+          WHERE IsActive = 1
+          ORDER BY
+              CreditHours DESC
+      ) AS TopCreditLevels
+  )
+ORDER BY
+    [Credit Hours] DESC,
+    Price DESC,
+    Code ASC;
