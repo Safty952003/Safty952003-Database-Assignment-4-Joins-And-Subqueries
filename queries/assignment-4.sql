@@ -407,3 +407,23 @@ GROUP BY
 ORDER BY
     [Department Average] DESC,
     Department ASC;
+
+    -- Task 20
+
+    SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+GO
+
+SELECT DISTINCT s.Id, s.StudentNumber
+FROM [identity].StudentProfiles AS s
+INNER JOIN delivery.Enrollments AS e ON e.StudentId = s.Id
+ORDER BY s.StudentNumber, s.Id;
+
+SELECT s.Id, s.StudentNumber
+FROM [identity].StudentProfiles AS s
+WHERE EXISTS (SELECT 1 FROM delivery.Enrollments AS e WHERE e.StudentId = s.Id)
+ORDER BY s.StudentNumber, s.Id;
+
+
+
+
