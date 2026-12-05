@@ -213,3 +213,31 @@ INNER JOIN [identity].Users AS u
 ORDER BY
     c.Title ASC,
     e.FinalScore DESC;
+
+
+  -- Task 13
+SELECT
+    c.Code AS Code,
+    c.Title AS Course,
+    COUNT(e.FinalScore) AS Graded,
+    CAST(MAX(e.FinalScore) AS DECIMAL(5, 2)) AS Highest,
+    CAST(MIN(e.FinalScore) AS DECIMAL(5, 2)) AS Lowest,
+    CAST(AVG(CAST(e.FinalScore AS DECIMAL(10, 4))) AS DECIMAL(5, 2)) AS Average,
+    SUM(CASE WHEN e.FinalScore >= c.PassingScore THEN 1 ELSE 0 END) AS Passed,
+    SUM(CASE WHEN e.FinalScore < c.PassingScore THEN 1 ELSE 0 END) AS Failed
+FROM academic.Courses AS c
+INNER JOIN delivery.Sections AS s
+    ON s.CourseId = c.Id
+INNER JOIN delivery.Enrollments AS e
+    ON e.SectionId = s.Id
+WHERE c.IsActive = 1
+  AND e.FinalScore IS NOT NULL
+GROUP BY
+    c.Id,
+    c.Code,
+    c.Title
+HAVING COUNT(e.FinalScore) >= 10
+   AND AVG(CAST(e.FinalScore AS DECIMAL(10, 4))) >= 85
+ORDER BY
+    Average DESC,
+    c.Code ASC;
