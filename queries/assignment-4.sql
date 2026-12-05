@@ -303,3 +303,27 @@ ORDER BY
     [Credit Hours] DESC,
     Price DESC,
     Code ASC;
+
+
+    -- Task 17
+SELECT
+    Code,
+    Title AS Course,
+    CreditHours AS [Credit Hours],
+    Price
+FROM academic.Courses
+WHERE IsActive = 1
+  AND Price = (
+      SELECT MAX(Price)
+      FROM academic.Courses
+      WHERE IsActive = 1
+        AND Price < (
+            SELECT MAX(Price)
+            FROM academic.Courses
+            WHERE IsActive = 1
+        )
+  )
+ORDER BY
+    [Credit Hours] DESC,
+    Course ASC,
+    Code ASC;
