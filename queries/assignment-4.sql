@@ -241,3 +241,25 @@ HAVING COUNT(e.FinalScore) >= 10
 ORDER BY
     Average DESC,
     c.Code ASC;
+
+    -- Task 14
+SELECT
+    YEAR(e.EnrolledAtUtc) AS [Year],
+    MONTH(e.EnrolledAtUtc) AS [Month #],
+    DATENAME(MONTH, e.EnrolledAtUtc) AS [Month],
+    COUNT(*) AS Enrollments,
+    COUNT(DISTINCT e.StudentId) AS Students,
+    COUNT(DISTINCT s.CourseId) AS Courses
+FROM delivery.Enrollments AS e
+INNER JOIN delivery.Sections AS s
+    ON e.SectionId = s.Id
+WHERE e.EnrolledAtUtc >= DATETIMEFROMPARTS(YEAR(SYSUTCDATETIME()), 1, 1, 0, 0, 0, 0)
+  AND e.EnrolledAtUtc <  DATETIMEFROMPARTS(YEAR(SYSUTCDATETIME()) + 1, 1, 1, 0, 0, 0, 0)
+GROUP BY
+    YEAR(e.EnrolledAtUtc),
+    MONTH(e.EnrolledAtUtc),
+    DATENAME(MONTH, e.EnrolledAtUtc)
+HAVING COUNT(*) >= 20
+ORDER BY
+    [Year] ASC,
+    [Month #] ASC;
