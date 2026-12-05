@@ -327,3 +327,25 @@ ORDER BY
     [Credit Hours] DESC,
     Course ASC,
     Code ASC;
+
+
+    -- Task 18
+SELECT
+    d.Name AS Department,
+    c.Code,
+    c.Title,
+    c.Price
+FROM academic.Courses AS c
+INNER JOIN academic.Departments AS d
+    ON c.DepartmentId = d.Id
+WHERE c.IsActive = 1
+  AND c.Price = (
+      SELECT MAX(c2.Price)
+      FROM academic.Courses AS c2
+      WHERE c2.DepartmentId = c.DepartmentId
+        AND c2.IsActive = 1
+  )
+ORDER BY
+    Department ASC,
+    c.Title ASC,
+    c.Code ASC;
