@@ -263,3 +263,19 @@ HAVING COUNT(*) >= 20
 ORDER BY
     [Year] ASC,
     [Month #] ASC;
+
+    -- Task 15
+SELECT
+    Code,
+    Title,
+    Price
+FROM academic.Courses
+WHERE IsActive = 1
+  AND Price > (
+      SELECT AVG(CAST(Price AS DECIMAL(18, 4)))
+      FROM academic.Courses
+      WHERE IsActive = 1
+  )
+ORDER BY
+    Price DESC,
+    Code ASC;
